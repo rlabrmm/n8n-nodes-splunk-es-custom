@@ -1,4 +1,5 @@
-import type { IDataObject, IExecuteFunctions, RequestPath } from 'n8n-workflow';
+import type { IDataObject, IExecuteFunctions } from 'n8n-workflow';
+import type { RequestPath } from '../../transport/request-target';
 
 import { extractItems } from '../../helpers/utils';
 import { splunkEsRequest } from '../../transport';

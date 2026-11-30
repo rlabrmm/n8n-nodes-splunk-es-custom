@@ -1,6 +1,5 @@
 import type { IDataObject, IExecuteFunctions, INodeProperties } from 'n8n-workflow';
-import { requestPath } from 'n8n-workflow';
-import '../../transport/request-target';
+import { requestPath } from '../../transport/request-target';
 
 import { updateDisplayOptions } from '../../utils';
 import { splunkPlatformJsonRequest } from '../../transport';

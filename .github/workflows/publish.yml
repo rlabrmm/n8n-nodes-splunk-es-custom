@@ -5,6 +5,7 @@ on:
   push:
     tags:
       - '[0-9]*'
+      - 'v[0-9]*'
 
 permissions:
   contents: read
@@ -24,7 +25,7 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
-      - run: test "$GITHUB_REF_NAME" = "$(node -p 'require("./package.json").version')"
+      - run: test "${GITHUB_REF_NAME#v}" = "$(node -p 'require("./package.json").version')"
         if: github.event_name == 'push'
       - run: npm publish --access public --provenance
         env:

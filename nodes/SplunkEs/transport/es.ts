@@ -5,11 +5,9 @@ import type {
 	IHttpRequestOptions,
 	ILoadOptionsFunctions,
 	JsonObject,
-	RequestPath,
-	WithRequestTarget,
 } from 'n8n-workflow';
-import { NodeApiError, requestPath, requestUrl } from 'n8n-workflow';
-import './request-target';
+import { NodeApiError } from 'n8n-workflow';
+import { requestPath, type RequestPath } from './request-target';
 
 import type { SplunkCredentials } from '../helpers/interfaces';
 
@@ -46,13 +44,13 @@ export async function splunkEsRequest(
 	const { baseUrl, skipTlsVerification, allowUnauthorizedCerts } =
 		await this.getCredentials<SplunkCredentials>('splunkEsApi');
 
-	const options: WithRequestTarget<IHttpRequestOptions, 'url'> = {
+	const options: IHttpRequestOptions = {
 		method,
 		headers: {
 			Accept: 'application/json',
 			'Content-Type': 'application/json',
 		},
-		url: requestUrl`${baseUrl}${endpoint}`,
+		url: baseUrl + endpoint.value,
 		json: true,
 		skipSslCertificateValidation: skipTlsVerification ?? allowUnauthorizedCerts,
 	};
@@ -87,10 +85,10 @@ export async function splunkPlatformJsonRequest(
 	const { baseUrl, skipTlsVerification, allowUnauthorizedCerts } =
 		await this.getCredentials<SplunkCredentials>('splunkEsApi');
 
-	const options: WithRequestTarget<IHttpRequestOptions, 'url'> = {
+	const options: IHttpRequestOptions = {
 		method,
 		headers: { Accept: 'application/json' },
-		url: requestUrl`${baseUrl}${endpoint}`,
+		url: baseUrl + endpoint.value,
 		qs: { output_mode: 'json', ...qs },
 		json: true,
 		skipSslCertificateValidation: skipTlsVerification ?? allowUnauthorizedCerts,

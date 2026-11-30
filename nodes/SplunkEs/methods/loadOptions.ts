@@ -1,6 +1,5 @@
 import type { IDataObject, ILoadOptionsFunctions, INodePropertyOptions } from 'n8n-workflow';
-import { requestPath } from 'n8n-workflow';
-import '../transport/request-target';
+import { requestPath } from '../transport/request-target';
 
 import { esPath, splunkEsRequest, splunkPlatformJsonRequest } from '../transport';
 
