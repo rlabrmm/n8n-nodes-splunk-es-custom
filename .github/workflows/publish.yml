@@ -1,6 +1,7 @@
 name: Publish
 
 on:
+  workflow_dispatch:
   push:
     tags:
       - '[0-9]*'
@@ -24,6 +25,7 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - run: test "$GITHUB_REF_NAME" = "$(node -p 'require("./package.json").version')"
+        if: github.event_name == 'push'
       - run: npm publish --access public --provenance
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
