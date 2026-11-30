@@ -1,0 +1,37 @@
+{
+  "name": "n8n-nodes-splunk-es-custom",
+  "version": "1.0.0",
+  "description": "Custom n8n node for Splunk Enterprise Security operations",
+  "keywords": [
+    "n8n-community-node-package",
+    "splunk",
+    "enterprise-security",
+    "es"
+  ],
+  "license": "MIT",
+  "main": "dist/nodes/SplunkEs/SplunkEsCustom.node.js",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-assets.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/SplunkEsApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/SplunkEs/SplunkEsCustom.node.js"
+    ]
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "devDependencies": {
+    "n8n-workflow": "*",
+    "typescript": "^5.0.0"
+  }
+}
