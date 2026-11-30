@@ -1,5 +1,6 @@
 export type SplunkCredentials = {
 	authToken: string;
 	baseUrl: string;
-	allowUnauthorizedCerts: boolean;
+	allowUnauthorizedCerts?: boolean;
+	skipTlsVerification?: boolean;
 };

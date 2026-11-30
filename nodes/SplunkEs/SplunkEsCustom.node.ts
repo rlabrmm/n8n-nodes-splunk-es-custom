@@ -13,6 +13,7 @@ import {
 export class SplunkEsCustom implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'Splunk ES (Custom)',
+		usableAsTool: undefined,
 		name: 'splunkEsCustom',
 		icon: 'file:splunkEsCustom.svg',
 		group: ['transform'],

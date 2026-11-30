@@ -9,29 +9,34 @@
     "es"
   ],
   "license": "MIT",
+  "homepage": "https://github.com/rlabrmm/n8n-nodes-splunk-es-custom#readme",
+  "author": {
+    "name": "rlabrmm",
+    "email": "rlabrmm@users.noreply.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rlabrmm/n8n-nodes-splunk-es-custom.git"
+  },
   "main": "dist/nodes/SplunkEs/SplunkEsCustom.node.js",
-  "files": [
-    "dist",
-    "README.md"
-  ],
+  "files": ["dist", "README.md"],
   "scripts": {
     "build": "tsc -p tsconfig.json && node scripts/copy-assets.js",
-    "typecheck": "tsc --noEmit -p tsconfig.json"
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "n8n-node lint",
+    "dev": "n8n-node dev",
+    "release": "n8n-node release"
   },
   "n8n": {
     "n8nNodesApiVersion": 1,
-    "credentials": [
-      "dist/credentials/SplunkEsApi.credentials.js"
-    ],
-    "nodes": [
-      "dist/nodes/SplunkEs/SplunkEsCustom.node.js"
-    ]
+    "credentials": ["dist/credentials/SplunkEsApi.credentials.js"],
+    "nodes": ["dist/nodes/SplunkEs/SplunkEsCustom.node.js"],
+    "strict": true
   },
-  "peerDependencies": {
-    "n8n-workflow": "*"
-  },
+  "peerDependencies": { "n8n-workflow": "*" },
   "devDependencies": {
-    "n8n-workflow": "*",
+    "@n8n/node-cli": "0.58.9",
+    "n8n-workflow": "2.48.0",
     "typescript": "^5.0.0"
   }
 }

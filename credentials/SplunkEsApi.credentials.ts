@@ -8,7 +8,8 @@ import type {
 export class SplunkEsApi implements ICredentialType {
 	name = 'splunkEsApi';
 
-	displayName = 'Splunk ES API (Custom)';
+	displayName = 'Splunk ES Custom API';
+	icon = 'file:../nodes/SplunkEs/splunkEsCustom.svg' as const;
 
 	documentationUrl = 'https://docs.splunk.com/Documentation/ES';
 
@@ -30,8 +31,8 @@ export class SplunkEsApi implements ICredentialType {
 			description: 'Splunk management URL, protocol, host, and port',
 		},
 		{
-			displayName: 'Allow Self-Signed Certificates',
-			name: 'allowUnauthorizedCerts',
+			displayName: 'Skip TLS Verification',
+			name: 'skipTlsVerification',
 			type: 'boolean',
 			default: false,
 			description: 'Whether to connect when certificate validation is not possible',
@@ -51,7 +52,8 @@ export class SplunkEsApi implements ICredentialType {
 		request: {
 			url: '={{$credentials.baseUrl}}/services/alerts/fired_alerts',
 			method: 'GET',
-			skipSslCertificateValidation: '={{$credentials?.allowUnauthorizedCerts}}',
+			skipSslCertificateValidation:
+				'={{$credentials?.skipTlsVerification ?? $credentials?.allowUnauthorizedCerts ?? false}}',
 		},
 	};
 }

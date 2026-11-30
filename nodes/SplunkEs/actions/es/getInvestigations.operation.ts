@@ -73,6 +73,7 @@ const properties: INodeProperties[] = [
 				options: [
 					{ name: 'Amber', value: 'Amber' },
 					{ name: 'Green', value: 'Green' },
+					{ name: 'Not Specified', value: '' },
 					{ name: 'Red', value: 'Red' },
 					{ name: 'Unassigned', value: 'Unassigned' },
 					{ name: 'White', value: 'White' },

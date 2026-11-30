@@ -43,7 +43,7 @@ export async function splunkEsRequest(
 	body: IDataObject = {},
 	qs: IDataObject = {},
 ): Promise<IDataObject | IDataObject[]> {
-	const { baseUrl, allowUnauthorizedCerts } =
+	const { baseUrl, skipTlsVerification, allowUnauthorizedCerts } =
 		await this.getCredentials<SplunkCredentials>('splunkEsApi');
 
 	const options: WithRequestTarget<IHttpRequestOptions, 'url'> = {
@@ -54,7 +54,7 @@ export async function splunkEsRequest(
 		},
 		url: requestUrl`${baseUrl}${endpoint}`,
 		json: true,
-		skipSslCertificateValidation: allowUnauthorizedCerts,
+		skipSslCertificateValidation: skipTlsVerification ?? allowUnauthorizedCerts,
 	};
 
 	if (Object.keys(body).length) options.body = body;
@@ -69,7 +69,6 @@ export async function splunkEsRequest(
 
 		return response as IDataObject | IDataObject[];
 	} catch (error) {
-		if (error instanceof NodeApiError) throw error;
 
 		throw new NodeApiError(this.getNode(), error as JsonObject);
 	}
@@ -85,7 +84,7 @@ export async function splunkPlatformJsonRequest(
 	endpoint: RequestPath,
 	qs: IDataObject = {},
 ): Promise<IDataObject> {
-	const { baseUrl, allowUnauthorizedCerts } =
+	const { baseUrl, skipTlsVerification, allowUnauthorizedCerts } =
 		await this.getCredentials<SplunkCredentials>('splunkEsApi');
 
 	const options: WithRequestTarget<IHttpRequestOptions, 'url'> = {
@@ -94,7 +93,7 @@ export async function splunkPlatformJsonRequest(
 		url: requestUrl`${baseUrl}${endpoint}`,
 		qs: { output_mode: 'json', ...qs },
 		json: true,
-		skipSslCertificateValidation: allowUnauthorizedCerts,
+		skipSslCertificateValidation: skipTlsVerification ?? allowUnauthorizedCerts,
 	};
 
 	try {
@@ -104,7 +103,6 @@ export async function splunkPlatformJsonRequest(
 			options,
 		)) as IDataObject;
 	} catch (error) {
-		if (error instanceof NodeApiError) throw error;
 
 		throw new NodeApiError(this.getNode(), error as JsonObject);
 	}

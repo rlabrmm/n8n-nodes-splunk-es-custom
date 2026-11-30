@@ -18,7 +18,6 @@ export const description = updateDisplayOptions(displayOptions, properties);
 
 export async function execute(
 	this: IExecuteFunctions,
-	_i: number,
 ): Promise<IDataObject | IDataObject[]> {
 	// https://docs.splunk.com/Documentation/Splunk/latest/RESTREF/RESTaccess#authentication.2Fcurrent-context
 

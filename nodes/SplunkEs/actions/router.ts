@@ -43,7 +43,7 @@ export async function router(this: IExecuteFunctions): Promise<INodeExecutionDat
 			if (error instanceof NodeApiError || error instanceof NodeOperationError) {
 				const context = (error as { context?: IDataObject }).context;
 				if (context?.itemIndex === undefined) setItemIndex(error, i);
-				throw error;
+				return Promise.reject(error);
 			}
 
 			throw new NodeOperationError(this.getNode(), error as Error, { itemIndex: i });
